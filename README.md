@@ -54,6 +54,9 @@ config.adapter = { type: :claude_code, timeout: 120, max_concurrency: 1 }
 `model:` goes to `claude --model`. `max_output_tokens` and `thinking: { effort: }` are supported; `temperature` and other
 params raise `Squishling::ConfigurationError`, since Claude Code has no such setting.
 
+Squishling's prompt-caching setting (`cache:`) is ignored: Claude Code manages its own prompt caching, so whatever
+`cache:` is set to changes nothing here. The tokens it reads from its cache are still reported as `cache_read_tokens`.
+
 ## A note on use
 
 Anthropic's [legal and compliance page](https://code.claude.com/docs/en/legal-and-compliance) says OAuth login "is
